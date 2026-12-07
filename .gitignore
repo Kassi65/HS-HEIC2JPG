@@ -1,0 +1,15 @@
+# Build-Ausgaben
+bin/
+obj/
+dist/
+
+# Portables ImageMagick – lädt build.ps1 bei Bedarf herunter (Version + SHA256 dort)
+/ImageMagick/
+
+# Editor/IDE
+.vs/
+*.user
+.vscode/
+
+# Lokale Claude-Code-Einstellungen
+.claude/settings.local.json

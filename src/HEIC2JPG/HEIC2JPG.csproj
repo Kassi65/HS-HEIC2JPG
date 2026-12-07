@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 ist in jedem Windows 10/11 enthalten: keine Installation nötig -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>HS-HEIC2JPG</AssemblyName>
+    <RootNamespace>HubeSoft.Heic2Jpg</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+
+  <!-- Versions- und Herstellerangaben (erscheinen in den Dateieigenschaften der exe).
+       Die Version wird nur hier gepflegt; build.ps1 und die Oberfläche lesen sie von hier. -->
+  <PropertyGroup>
+    <Version>1.2.0</Version>
+    <AssemblyTitle>HS-HEIC2JPG – HEIC-Fotos in JPG umwandeln</AssemblyTitle>
+    <Description>Wandelt HEIC/HEIF-Fotos inkl. EXIF-Daten in JPG um.</Description>
+    <Product>HS-HEIC2JPG</Product>
+    <Company>HubeSoft</Company>
+    <Authors>HubeSoft</Authors>
+    <Copyright>Copyright © 2026 HubeSoft – MIT-Lizenz</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="License" Value="MIT" />
+    <!-- Programmsymbol zusätzlich als Ressource: für Kopfbereich und Fenster in passender Größe -->
+    <EmbeddedResource Include="app.ico" LogicalName="HubeSoft.Heic2Jpg.app.ico" />
+  </ItemGroup>
+
+  <!-- Mitgeliefertes portables ImageMagick sowie Lizenz und ReadMe neben die exe kopieren -->
+  <ItemGroup>
+    <None Include="..\..\ImageMagick\**\*" LinkBase="ImageMagick" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE.txt" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\ReadMe.txt" Link="ReadMe.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\HEIC2JPG_loc.ps1" Link="HEIC2JPG_loc.ps1" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
