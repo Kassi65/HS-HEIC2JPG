@@ -7,4 +7,4 @@
 *.csproj text eol=crlf
 *.manifest text eol=crlf
 *.md    text eol=crlf
-*.ico   binary
+*.ico   binary*.png   binary
