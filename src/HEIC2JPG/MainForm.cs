@@ -782,11 +782,17 @@ namespace HubeSoft.Heic2Jpg
         private void RemoveSelected()
         {
             if (Running) return;
-            foreach (ListViewItem item in list.SelectedItems.Cast<ListViewItem>().ToList())
+            // gesammelt entfernen: erst danach neu zeichnen
+            list.BeginUpdate();
+            try
             {
-                known.Remove(((Entry)item.Tag).Path);
-                list.Items.Remove(item);
+                foreach (ListViewItem item in list.SelectedItems.Cast<ListViewItem>().ToList())
+                {
+                    known.Remove(((Entry)item.Tag).Path);
+                    list.Items.Remove(item);
+                }
             }
+            finally { list.EndUpdate(); }
             UpdateUi();
         }
 
