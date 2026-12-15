@@ -17,7 +17,7 @@
   <!-- Versions- und Herstellerangaben (erscheinen in den Dateieigenschaften der exe).
        Die Version wird nur hier gepflegt; build.ps1 und die Oberfläche lesen sie von hier. -->
   <PropertyGroup>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <AssemblyTitle>HS-HEIC2JPG – HEIC-Fotos in JPG umwandeln</AssemblyTitle>
     <Description>Wandelt HEIC/HEIF-Fotos inkl. EXIF-Daten in JPG um.</Description>
     <Product>HS-HEIC2JPG</Product>

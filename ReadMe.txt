@@ -1,4 +1,4 @@
-﻿HS-HEIC2JPG 1.2.0
+﻿HS-HEIC2JPG 1.2.1
 =================
 HubeSoft – MIT-Lizenz
 
@@ -91,6 +91,7 @@ auf; die MIT-Lizenz von HS-HEIC2JPG gilt nicht für ImageMagick.
 
 Versionen
 ---------
+1.2.1  Absturz beim Entfernen markierter Fotos aus der Liste behoben.
 1.2.0  Neues Design: farbiger Kopfbereich, Ablagefläche für Fotos,
        übersichtlichere Liste mit Statusfarben, einheitliche Ausrichtung.
 1.1.0  Menüzeile mit Darstellung und Über; JPG-Qualität in Stufen;
