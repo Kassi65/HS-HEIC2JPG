@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Beschreibung" xml:space="preserve"><value>Wandelt HEIC/HEIF-Fotos inkl. EXIF-Daten in JPG um.</value></data>
+  <data name="Fenstertitel" xml:space="preserve"><value>{0} – HEIC-Fotos in JPG umwandeln</value></data>
+  <data name="Untertitel" xml:space="preserve"><value>HEIC-Fotos in JPG umwandeln – Aufnahmedatum, Kamera- und GPS-Daten bleiben erhalten</value></data>
+  <data name="Menuezeile" xml:space="preserve"><value>Menüzeile</value></data>
+  <data name="Karte_Fotos" xml:space="preserve"><value>Fotos</value></data>
+  <data name="Knopf_Hinzufuegen" xml:space="preserve"><value>Fotos &amp;hinzufügen …</value></data>
+  <data name="Knopf_Entfernen" xml:space="preserve"><value>Markierte &amp;entfernen</value></data>
+  <data name="Knopf_Leeren" xml:space="preserve"><value>Liste &amp;leeren</value></data>
+  <data name="Feld_Speicherort" xml:space="preserve"><value>Speicherort:</value></data>
+  <data name="Wahl_Original" xml:space="preserve"><value>Ordner des &amp;Originals</value></data>
+  <data name="Wahl_Anderer" xml:space="preserve"><value>a&amp;nderer Ordner:</value></data>
+  <data name="Knopf_Durchsuchen" xml:space="preserve"><value>Durch&amp;suchen …</value></data>
+  <data name="Name_Durchsuchen" xml:space="preserve"><value>Ausgabeordner auswählen</value></data>
+  <data name="Name_Ausgabeordner" xml:space="preserve"><value>Ausgabeordner</value></data>
+  <data name="Feld_Qualitaet" xml:space="preserve"><value>JPG-&amp;Qualität:</value></data>
+  <data name="Name_Qualitaet" xml:space="preserve"><value>JPG-Qualität</value></data>
+  <data name="Feld_Optionen" xml:space="preserve"><value>Optionen:</value></data>
+  <data name="Option_Ueberschreiben" xml:space="preserve"><value>vorhandene JPGs übe&amp;rschreiben</value></data>
+  <data name="Stufe_Niedrig" xml:space="preserve"><value>Niedrig</value></data>
+  <data name="Stufe_Mittel" xml:space="preserve"><value>Mittel</value></data>
+  <data name="Stufe_Hoch" xml:space="preserve"><value>Hoch</value></data>
+  <data name="Stufe_SehrHoch" xml:space="preserve"><value>Sehr hoch</value></data>
+  <data name="Hinweis_Niedrig" xml:space="preserve"><value>kleinste Dateien (ca. ⅓) – Verluste bei genauem Hinsehen sichtbar</value></data>
+  <data name="Hinweis_Mittel" xml:space="preserve"><value>gut für E-Mail und Web (ca. ½ der Dateigröße)</value></data>
+  <data name="Hinweis_Hoch" xml:space="preserve"><value>kaum sichtbarer Unterschied (ca. ⅔ der Dateigröße)</value></data>
+  <data name="Hinweis_SehrHoch" xml:space="preserve"><value>kein sichtbarer Unterschied zum Original – empfohlen</value></data>
+  <data name="Spalte_Datei" xml:space="preserve"><value>Datei</value></data>
+  <data name="Spalte_Ordner" xml:space="preserve"><value>Ordner</value></data>
+  <data name="Spalte_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Liste_Name" xml:space="preserve"><value>Fotoliste</value></data>
+  <data name="Liste_Info" xml:space="preserve"><value>Zur Umwandlung vorgemerkte HEIC-Fotos mit Status. Entf entfernt markierte Einträge.</value></data>
+  <data name="Ablage_Haupt" xml:space="preserve"><value>HEIC-Fotos oder ganze Ordner hierher ziehen</value></data>
+  <data name="Ablage_Unter" xml:space="preserve"><value>oder hier klicken, um Fotos auszuwählen</value></data>
+  <data name="Ablage_Name" xml:space="preserve"><value>Fotos hinzufügen – oder Fotos und Ordner hierher ziehen</value></data>
+  <data name="Name_Fortschritt" xml:space="preserve"><value>Fortschritt der Umwandlung</value></data>
+  <data name="Knopf_Starten" xml:space="preserve"><value>In JPG &amp;umwandeln</value></data>
+  <data name="Knopf_Abbrechen" xml:space="preserve"><value>&amp;Abbrechen</value></data>
+  <data name="Status_Bereit" xml:space="preserve"><value>Bereit – bitte Fotos hinzufügen.</value></data>
+  <data name="Dialog_Ausgabeordner" xml:space="preserve"><value>Ausgabeordner für die JPGs wählen</value></data>
+  <data name="Dialog_Fotos" xml:space="preserve"><value>HEIC-Fotos auswählen</value></data>
+  <data name="Filter_Heic" xml:space="preserve"><value>HEIC/HEIF-Fotos</value></data>
+  <data name="Filter_Alle" xml:space="preserve"><value>Alle Dateien</value></data>
+  <data name="Ergebnis_Bereit" xml:space="preserve"><value>bereit</value></data>
+  <data name="Ein_Foto_Hinzu" xml:space="preserve"><value>1 Foto hinzugefügt.</value></data>
+  <data name="Fotos_Hinzu" xml:space="preserve"><value>{0:N0} Fotos hinzugefügt.</value></data>
+  <data name="Keine_Fotos" xml:space="preserve"><value>Keine neuen HEIC-Fotos gefunden.</value></data>
+  <data name="Ein_Foto" xml:space="preserve"><value>1 Foto</value></data>
+  <data name="Anzahl_Fotos" xml:space="preserve"><value>{0:N0} Fotos</value></data>
+  <data name="Meldung_Zielordner" xml:space="preserve"><value>Bitte einen vorhandenen Ausgabeordner wählen.</value></data>
+  <data name="Status_AllesFertig" xml:space="preserve"><value>Alle Fotos in der Liste sind bereits umgewandelt.</value></data>
+  <data name="Status_Laeuft" xml:space="preserve"><value>Wandle um: {0:N0} von {1:N0} – {2}</value></data>
+  <data name="Fehler" xml:space="preserve"><value>Fehler: {0}</value></data>
+  <data name="Fehler_Fehlt" xml:space="preserve"><value>Fehler: Datei nicht mehr vorhanden</value></data>
+  <data name="Fehler_Exitcode" xml:space="preserve"><value>ImageMagick-Exitcode {0}</value></data>
+  <data name="Ergebnis_Uebersprungen" xml:space="preserve"><value>übersprungen – JPG existiert bereits</value></data>
+  <data name="Ergebnis_Laeuft" xml:space="preserve"><value>wird umgewandelt …</value></data>
+  <data name="Ergebnis_Abgebrochen" xml:space="preserve"><value>abgebrochen</value></data>
+  <data name="Status_Fertig" xml:space="preserve"><value>Fertig: {0:N0} umgewandelt, {1:N0} übersprungen, {2:N0} Fehler.</value></data>
+  <data name="Status_Abgebrochen" xml:space="preserve"><value>Abgebrochen: {0:N0} umgewandelt, {1:N0} übersprungen, {2:N0} Fehler.</value></data>
+  <data name="Ueber_Titel" xml:space="preserve"><value>Über {0}</value></data>
+  <data name="Fehler_Magick" xml:space="preserve"><value>ImageMagick wurde nicht gefunden:
+{0}
+
+Der Ordner „ImageMagick“ muss neben {1}.exe liegen.</value></data>
+  <data name="Menu_Ueber" xml:space="preserve"><value>Ü&amp;ber …</value></data>
+  <data name="Ergebnis_Fertig" xml:space="preserve"><value>umgewandelt</value></data>
+  <data name="Ueber_Text" xml:space="preserve"><value>{0}  Version {1}
+{2}
+
+{3}
+Lizenztext: siehe LICENSE.txt.
+
+Enthält ImageMagick {4}
+© ImageMagick Studio LLC – ImageMagick-Lizenz
+(siehe ImageMagick\\LICENSE.txt und NOTICE.txt).</value></data>
+</root>

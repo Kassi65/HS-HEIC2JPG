@@ -1,100 +1,103 @@
-﻿HS-HEIC2JPG 1.2.1
+﻿HS-HEIC2JPG 1.3.0
 =================
-HubeSoft – MIT-Lizenz
+HubeSoft – MIT License
 
-Wandelt HEIC/HEIF-Fotos (z. B. vom iPhone) in JPG um. Die EXIF-Daten
-(Aufnahmedatum, Kamera, Objektiv, GPS usw.) bleiben dabei erhalten.
+Converts HEIC/HEIF photos (e.g. from an iPhone) to JPG. The EXIF data
+(capture date, camera, lens, GPS and so on) are kept.
 
 Installation
 ------------
-Voraussetzung: Windows 10 oder 11 (64 Bit).
+Requirement: Windows 10 or 11 (64-bit).
 
-Mit Installationsprogramm (empfohlen):
-  HS-HEIC2JPG_Setup.exe starten und dem Assistenten folgen.
-  Administratorrechte sind nicht nötig. Danach ist HS-HEIC2JPG im
-  Startmenü zu finden; entfernen über Windows-Einstellungen > Apps.
+With the installer (recommended):
+  Run HS-HEIC2JPG_Setup.exe and follow the wizard. Administrator rights
+  are not required. HS-HEIC2JPG then appears in the Start menu; remove it
+  via Windows Settings > Apps.
 
-Hinweis zu Windows SmartScreen:
-  Programm und Installationsprogramm sind nicht digital signiert. Beim
-  ersten Start kann Windows daher "Der Computer wurde durch Windows
-  geschützt" bzw. "Unbekannter Herausgeber" melden. Starten über
-  "Weitere Informationen" > "Trotzdem ausführen".
+Note on Windows SmartScreen:
+  The program and the installer are not digitally signed, so Windows may
+  report "Windows protected your PC" or "Unknown publisher" on first start.
+  Choose "More info" > "Run anyway".
 
-Ohne Installation (portabel):
-  ZIP-Datei entpacken und HS-HEIC2JPG.exe per Doppelklick starten.
-  Den Ordner "ImageMagick" nicht löschen oder verschieben – er muss
-  neben HS-HEIC2JPG.exe liegen.
+Without installation (portable):
+  Extract the ZIP file and double-click HS-HEIC2JPG.exe. Do not delete or
+  move the folder "ImageMagick" - it must stay next to HS-HEIC2JPG.exe.
 
-Bedienung
----------
-1. HEIC-Fotos oder ganze Ordner in das Fenster ziehen (Ordner werden samt
-   Unterordnern durchsucht). Alternativ "Fotos hinzufügen …" oder Fotos
-   direkt auf HS-HEIC2JPG.exe ziehen.
-2. Ausgabe wählen: Standard ist der Ordner des Originals, wahlweise ein
-   anderer Ordner.
-3. Optional die JPG-Qualität wählen und "vorhandene JPGs überschreiben"
-   einstellen:
-     Niedrig    kleinste Dateien (ca. 1/3), Verluste bei genauem Hinsehen
-     Mittel     gut für E-Mail und Web (ca. 1/2 der Dateigröße)
-     Hoch       kaum sichtbarer Unterschied (ca. 2/3 der Dateigröße)
-     Sehr hoch  kein sichtbarer Unterschied zum Original (Standard)
-   Die Größenangaben beziehen sich auf "Sehr hoch".
-4. "In JPG umwandeln" klicken.
+Usage
+-----
+1. Drag HEIC photos or whole folders into the window (folders are searched
+   including subfolders). Alternatively use "Add photos …" or drop photos
+   directly onto HS-HEIC2JPG.exe.
+2. Choose where to save: by default the folder of the original, or another
+   folder.
+3. Optionally choose the JPG quality and "overwrite existing JPGs":
+     Low        smallest files (about 1/3), losses visible on close look
+     Medium     good for e-mail and the web (about 1/2 of the file size)
+     High       barely visible difference (about 2/3 of the file size)
+     Very high  no visible difference from the original (default)
+   The sizes are relative to "Very high".
+4. Click "Convert to JPG".
 
-Hinweise
---------
-- Vorhandene JPGs werden standardmäßig nicht überschrieben, sondern
-  übersprungen.
-- Hochkant aufgenommene Fotos werden richtig gedreht.
-- Das JPG erhält Erstell- und Änderungsdatum des Originals.
-- Doppelklick auf eine Zeile öffnet den Ordner im Explorer;
-  Entf entfernt markierte Einträge aus der Liste.
-- Die Umwandlung lässt sich jederzeit abbrechen; es bleiben keine halb
-  geschriebenen Dateien zurück.
-- Menü "Darstellung": "System" (Standard) folgt der Windows-Einstellung für
-  den hellen/dunklen App-Modus; alternativ fest "Hell" oder "Dunkel".
-  Die Auswahl wird gespeichert unter
+Notes
+-----
+- Existing JPGs are not overwritten by default; they are skipped.
+- Portrait photos are rotated correctly.
+- The JPG file gets the creation and modification date of the original.
+- Double-clicking a row opens the folder in Explorer; Del removes selected
+  entries from the list.
+- The conversion can be cancelled at any time; no half-written files remain.
+- Menu "Language": "Same as Windows" (default) follows the Windows display
+  language (German, English, Spanish or French, otherwise English). The
+  change takes effect immediately and is saved. The start parameter
+  /lang:de, /lang:en, /lang:es or /lang:fr applies to that start only.
+- Menu "Appearance": "System" (default) follows the Windows light/dark app
+  mode; alternatively "Light" or "Dark".
+  The choices are stored in
   %APPDATA%\HubeSoft\HS-HEIC2JPG\einstellungen.ini
-- Bedienung per Tastatur: Alt zeigt die Tastenkürzel an (z. B. Alt+U zum
-  Umwandeln, Alt+D für das Menü Darstellung); Tab wechselt zwischen den
-  Feldern.
-- Barrierefreiheit: Die Schrift folgt der Windows-Einstellung "Textgröße"
-  (mindestens 10 pt), alle Texte erfüllen den Mindestkontrast nach
-  WCAG 2.1 AA. Ein Windows-Kontrastdesign wird automatisch übernommen.
+- Keyboard: Alt shows the access keys (e.g. Alt+V to convert, Alt+A for the
+  Appearance menu); Tab moves between fields.
+- Accessibility: the font follows the Windows "Text size" setting (at least
+  10 pt), all text meets the WCAG 2.1 AA minimum contrast. Windows contrast
+  themes are applied.
 
-Kommandozeile
--------------
-Für Fortgeschrittene liegt HEIC2JPG_loc.ps1 bei. Es wandelt einen ganzen
-Ordner ohne Oberfläche um und schreibt dort eine Log-Datei:
-  .\HEIC2JPG_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv -Qualitaet 92
-Es nutzt dasselbe mitgelieferte ImageMagick und muss daher ebenfalls neben
-dem Ordner "ImageMagick" liegen.
+Command line
+------------
+For advanced users, HEIC2JPG_loc.ps1 is included. It converts a whole
+folder without a user interface and writes a log file there:
+  .\HEIC2JPG_loc.ps1 -Source 'D:\Photos\iPhone' -Recurse -Quality 92
+Messages follow the Windows language, or choose it with
+-Language de|en|es|fr. The German parameter names (-Quelle, -Qualitaet,
+-Rekursiv, -Sprache) work as well.
+It uses the same bundled ImageMagick and therefore also has to stay next to
+the folder "ImageMagick".
 
-Lizenz
-------
-HS-HEIC2JPG: MIT-Lizenz, Copyright (c) 2026 HubeSoft (siehe LICENSE.txt).
-Enthält ImageMagick 7 (ImageMagick-Lizenz, siehe ImageMagick\LICENSE.txt).
+License
+-------
+HS-HEIC2JPG: MIT License, Copyright (c) 2026 HubeSoft (see LICENSE.txt).
+Includes ImageMagick 7 (ImageMagick licence, see ImageMagick\LICENSE.txt).
 
-Drittkomponenten
-----------------
-Mitgeliefert wird unverändert das portable ImageMagick 7.1.2-36 Q16 x64
-(ImageMagick\magick.exe) von https://imagemagick.org, bezogen aus
+Third-party components
+----------------------
+The portable ImageMagick 7.1.2-36 Q16 x64 (ImageMagick\magick.exe) from
+https://imagemagick.org is included unmodified, obtained from
   https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-36
-magick.exe enthält fest eingebundene Bibliotheken unter eigenen Lizenzen,
-u. a. libheif und libde265 (HEIC-Dekodierung), glib, fribidi, libraw und
-liblzma unter der GNU LGPL sowie cairo unter der Mozilla Public License.
-Vollständige Liste, Versionen und Lizenztexte: ImageMagick\NOTICE.txt.
-Der Quellcode dieser Bibliotheken ist in den dort genannten Repositories
-unter https://github.com/ImageMagick verfügbar (genaue Stände in
-NOTICE.txt). HS-HEIC2JPG ruft magick.exe nur als eigenständiges Programm
-auf; die MIT-Lizenz von HS-HEIC2JPG gilt nicht für ImageMagick.
+magick.exe contains statically linked libraries under their own licences,
+among others libheif and libde265 (HEIC decoding), glib, fribidi, libraw
+and liblzma under the GNU LGPL and cairo under the Mozilla Public License.
+Complete list, versions and licence texts: ImageMagick\NOTICE.txt.
+The source code of these libraries is available in the repositories named
+there under https://github.com/ImageMagick (exact revisions in NOTICE.txt).
+HS-HEIC2JPG only calls magick.exe as a separate program; the MIT License of
+HS-HEIC2JPG does not apply to ImageMagick.
 
-Versionen
----------
-1.2.1  Absturz beim Entfernen markierter Fotos aus der Liste behoben.
-1.2.0  Neues Design: farbiger Kopfbereich, Ablagefläche für Fotos,
-       übersichtlichere Liste mit Statusfarben, einheitliche Ausrichtung.
-1.1.0  Menüzeile mit Darstellung und Über; JPG-Qualität in Stufen;
-       verbesserte Barrierefreiheit (Kontrast, Schriftgröße, Tastatur);
-       Installationsprogramm; Kommandozeilen-Skript im Paket.
-1.0.0  Erste Version.
+Version history
+---------------
+1.3.0  User interface, installer and documentation in German, English,
+       Spanish and French.
+1.2.1  Fixed a crash when removing selected photos from the list.
+1.2.0  New design: coloured header, drop area for photos, clearer list with
+       status colours, consistent alignment.
+1.1.0  Menu bar with Appearance and About; JPG quality in steps; improved
+       accessibility (contrast, font size, keyboard); installer;
+       command-line script in the package.
+1.0.0  First version.

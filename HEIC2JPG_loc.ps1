@@ -4,13 +4,30 @@
   Nutzt das mitgelieferte ImageMagick im Unterordner .\ImageMagick neben diesem Skript;
   nur wenn es dort fehlt, wird ein installiertes ImageMagick 7 aus dem PATH verwendet.
   Beispiel: .\HEIC2JPG_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv
+
+  Parameter:
+    -Quelle     Ordner mit den Fotos (JPGs entstehen daneben)
+    -Qualitaet  JPG-Qualität 1-100 (Standard 92; Programmstufen: 60 / 75 / 85 / 92)
+    -Rekursiv   Unterordner einbeziehen
+    -Sprache    Meldungen in de, en, es oder fr (Standard: wie Windows, sonst Englisch)
+  Englische Namen der Parameter: -Source, -Quality, -Recurse, -Language
 #>
 param(
     [Parameter(Mandatory)][ValidateScript({ Test-Path -LiteralPath $_ -PathType Container })]
-    [string]$Quelle,
-    [ValidateRange(1,100)][int]$Qualitaet = 92,
-    [switch]$Rekursiv
+    [Alias('Source')][string]$Quelle,
+    [ValidateRange(1,100)][Alias('Quality')][int]$Qualitaet = 92,
+    [Alias('Recurse')][switch]$Rekursiv,
+    [ValidateSet('de', 'en', 'es', 'fr')][Alias('Language')][string]$Sprache
 )
+
+if (-not $Sprache) { $Sprache = (Get-UICulture).TwoLetterISOLanguageName }
+if ($Sprache -notin 'de', 'en', 'es', 'fr') { $Sprache = 'en' }
+$texte = @{
+    de = @{ Fehler = 'FEHLER'; Fertig = 'Fertig: {0} umgewandelt, {1} übersprungen, {2} Fehler. Log: {3}' }
+    en = @{ Fehler = 'ERROR';  Fertig = 'Finished: {0} converted, {1} skipped, {2} errors. Log: {3}' }
+    es = @{ Fehler = 'ERROR';  Fertig = 'Terminado: {0} convertidas, {1} omitidas, {2} errores. Registro: {3}' }
+    fr = @{ Fehler = 'ERREUR'; Fertig = 'Terminé : {0} converties, {1} ignorées, {2} erreurs. Journal : {3}' }
+}[$Sprache]
 
 $magick = Join-Path $PSScriptRoot 'ImageMagick\magick.exe'
 if (Test-Path -LiteralPath $magick) {
@@ -49,7 +66,7 @@ foreach ($f in $dateien) {
     }
     catch {
         Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
-        $err++; "FEHLER $($f.FullName): $_" | Add-Content -LiteralPath $log -Encoding UTF8
+        $err++; "$($texte.Fehler) $($f.FullName): $_" | Add-Content -LiteralPath $log -Encoding UTF8
     }
 }
-Write-Host "Fertig: $ok konvertiert, $skip übersprungen, $err Fehler. Log: $log"
+Write-Host ($texte.Fertig -f $ok, $skip, $err, $log)

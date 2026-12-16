@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -8,6 +8,9 @@ namespace HubeSoft.Heic2Jpg
     internal static class AppInfo
     {
         public const string Name = "HS-HEIC2JPG";
+
+        /// <summary>Kurzbeschreibung in der aktiven Sprache (Über-Dialog).</summary>
+        public static string Description => Texte.T("App_Beschreibung");
 
         public static string Version => Application.ProductVersion;   // InformationalVersion, z. B. "1.0.0"
 

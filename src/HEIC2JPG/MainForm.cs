@@ -8,7 +8,9 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using HubeSoft.Design;
 using Microsoft.Win32;
+using static HubeSoft.Heic2Jpg.Texte;
 
 namespace HubeSoft.Heic2Jpg
 {
@@ -25,21 +27,21 @@ namespace HubeSoft.Heic2Jpg
         /// <summary>Verständliche Qualitätsstufe mit dem zugehörigen ImageMagick-Wert (-quality 1–100).</summary>
         private sealed class QualityLevel
         {
-            public QualityLevel(string name, int value, string hint) { Name = name; Value = value; Hint = hint; }
-            public string Name { get; }
+            private readonly string key;
+            public QualityLevel(string key, int value) { this.key = key; Value = value; }
             public int Value { get; }
-            public string Hint { get; }
-            public override string ToString() => Name;
+            public string Hint => T("Hinweis_" + key);
+            public override string ToString() => T("Stufe_" + key);
         }
 
         // Größenangaben gemessen an einem 12-MP-iPhone-Foto, relativ zu „Sehr hoch“.
         // Über 92 wächst die Datei stark (95: +40 %, 100: fast dreifach), ohne sichtbaren Gewinn.
         private static readonly QualityLevel[] QualityLevels =
         {
-            new QualityLevel("Niedrig", 60, "kleinste Dateien (ca. ⅓) – Verluste bei genauem Hinsehen sichtbar"),
-            new QualityLevel("Mittel", 75, "gut für E-Mail und Web (ca. ½ der Dateigröße)"),
-            new QualityLevel("Hoch", 85, "kaum sichtbarer Unterschied (ca. ⅔ der Dateigröße)"),
-            new QualityLevel("Sehr hoch", 92, "kein sichtbarer Unterschied zum Original – empfohlen"),
+            new QualityLevel("Niedrig", 60),
+            new QualityLevel("Mittel", 75),
+            new QualityLevel("Hoch", 85),
+            new QualityLevel("SehrHoch", 92),
         };
         private const int DefaultQualityIndex = 3;
 
@@ -49,12 +51,10 @@ namespace HubeSoft.Heic2Jpg
             public Entry(string path) { Path = path; }
             public string Path { get; }
             public StatusKind Kind { get; set; } = StatusKind.Ready;
+            /// <summary>Statustext; als Funktion, damit er einem Sprachwechsel folgt.</summary>
+            public Func<string> Status { get; set; } = () => T("Ergebnis_Bereit");
             public bool Done => Kind == StatusKind.Ok;
         }
-
-        // „&“ markiert das Tastenkürzel (Alt + Buchstabe); jedes Kürzel nur einmal vergeben
-        private const string StartText = "In JPG &umwandeln";
-        private const string CancelText = "&Abbrechen";
 
         private readonly Converter converter;
         private readonly string[] startPaths;
@@ -62,11 +62,13 @@ namespace HubeSoft.Heic2Jpg
 
         // Menü
         private readonly MenuStrip menu = new MenuStrip();
-        private readonly ToolStripMenuItem mnuTheme = new ToolStripMenuItem("&Darstellung");
-        private readonly ToolStripMenuItem mnuSystem = new ToolStripMenuItem("&System (wie Windows)") { Tag = ThemeMode.System };
-        private readonly ToolStripMenuItem mnuLight = new ToolStripMenuItem("&Hell") { Tag = ThemeMode.Hell };
-        private readonly ToolStripMenuItem mnuDark = new ToolStripMenuItem("D&unkel") { Tag = ThemeMode.Dunkel };
-        private readonly ToolStripMenuItem mnuAbout = new ToolStripMenuItem("Ü&ber …");
+        // Beschriftungen setzt ApplyTexts() („&“ = Tastenkürzel, je Sprache nur einmal vergeben)
+        private readonly ToolStripMenuItem mnuTheme = new ToolStripMenuItem();
+        private readonly ToolStripMenuItem mnuSystem = new ToolStripMenuItem { Tag = ThemeMode.System };
+        private readonly ToolStripMenuItem mnuLight = new ToolStripMenuItem { Tag = ThemeMode.Hell };
+        private readonly ToolStripMenuItem mnuDark = new ToolStripMenuItem { Tag = ThemeMode.Dunkel };
+        private readonly SprachMenu mnuLanguage = new SprachMenu();
+        private readonly ToolStripMenuItem mnuAbout = new ToolStripMenuItem();
 
         // Kopf und Layout
         private readonly HeaderBanner header = new HeaderBanner();
@@ -75,30 +77,32 @@ namespace HubeSoft.Heic2Jpg
         private readonly CardTable settingsCard = new CardTable();
 
         // Karte „Fotos“
-        private readonly Label lblListTitle = new Label { Text = "Fotos", AutoSize = true, UseMnemonic = false };
+        private readonly Label lblListTitle = new Label { AutoSize = true, UseMnemonic = false };
         private readonly Label lblCount = new Label { AutoSize = true, UseMnemonic = false };
-        private readonly Button btnAdd = new Button { Text = "Fotos &hinzufügen …" };
-        private readonly Button btnRemove = new Button { Text = "Markierte &entfernen" };
-        private readonly Button btnClear = new Button { Text = "Liste &leeren" };
+        private readonly Button btnAdd = new Button();
+        private readonly Button btnRemove = new Button();
+        private readonly Button btnClear = new Button();
         private readonly SmoothListView list = new SmoothListView();
         private readonly DropZone dropZone = new DropZone();
 
         // Karte „Einstellungen“
-        private readonly Label lblTarget = new Label { Text = "Speicherort:", AutoSize = true };
-        private readonly RadioButton rbOriginal = new RadioButton { Text = "Ordner des &Originals", AutoSize = true, Checked = true };
-        private readonly RadioButton rbOther = new RadioButton { Text = "a&nderer Ordner:", AutoSize = true };
+        private readonly Label lblTarget = new Label { AutoSize = true };
+        private readonly RadioButton rbOriginal = new RadioButton { AutoSize = true, Checked = true };
+        private readonly RadioButton rbOther = new RadioButton { AutoSize = true };
         private readonly TextBox txtTarget = new TextBox { Enabled = false, BorderStyle = BorderStyle.FixedSingle };
-        private readonly Button btnTarget = new Button { Text = "Durchsuchen …" };
-        private readonly Label lblQuality = new Label { Text = "JPG-&Qualität:", AutoSize = true };
+        private readonly Button btnTarget = new Button();
+        private readonly Label lblQuality = new Label { AutoSize = true };
         private readonly ComboBox cboQuality = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
         private readonly Label lblQualityHint = new Label { AutoSize = true, UseMnemonic = false };
-        private readonly Label lblOptions = new Label { Text = "Optionen:", AutoSize = true };
-        private readonly CheckBox chkOverwrite = new CheckBox { Text = "vorhandene JPGs übe&rschreiben", AutoSize = true };
+        private readonly Label lblOptions = new Label { AutoSize = true };
+        private readonly CheckBox chkOverwrite = new CheckBox { AutoSize = true };
 
         // Aktionsleiste
         private readonly Label lblStatus = new Label { AutoSize = true, UseMnemonic = false };
         private readonly SlimProgressBar progress = new SlimProgressBar();
-        private readonly Button btnStart = new Button { Text = StartText };
+        private readonly Button btnStart = new Button();
+
+        private Func<string> statusText = () => "";   // Text der Statuszeile, folgt einem Sprachwechsel
 
         private ThemeMode themeMode;
         private Palette palette = Palette.Light;
@@ -115,6 +119,7 @@ namespace HubeSoft.Heic2Jpg
             themeMode = Settings.LoadTheme();
             palette = ThemeHelper.Resolve(themeMode);
             BuildUi();
+            ApplyTexts();
             WireEvents();
             UpdateUi();
         }
@@ -126,7 +131,6 @@ namespace HubeSoft.Heic2Jpg
 
         private void BuildUi()
         {
-            Text = $"{AppInfo.Name} – HEIC-Fotos in JPG umwandeln";   // Version steht im „Über“-Dialog
             // Systemschrift (folgt der Windows-Einstellung „Textgröße“), mindestens 10 pt
             Font = ThemeHelper.CreateBaseFont();
             AutoScaleMode = AutoScaleMode.None;   // skaliert wird über S() passend zu Schrift und DPI
@@ -140,10 +144,9 @@ namespace HubeSoft.Heic2Jpg
 
             // Menüzeile
             mnuTheme.DropDownItems.AddRange(new ToolStripItem[] { mnuSystem, mnuLight, mnuDark });
-            menu.Items.AddRange(new ToolStripItem[] { mnuTheme, mnuAbout });
+            menu.Items.AddRange(new ToolStripItem[] { mnuTheme, mnuLanguage, mnuAbout });
             menu.Font = Font;
             menu.Padding = new Padding(S(8), S(2), 0, S(2));
-            menu.AccessibleName = "Menüzeile";
             MainMenuStrip = menu;
 
             // Kopfbereich
@@ -152,12 +155,10 @@ namespace HubeSoft.Heic2Jpg
             header.Padding = new Padding(S(20), 0, S(20), 0);
             header.Gap = S(14);
             header.Title = AppInfo.Name;
-            header.Subtitle = "HEIC-Fotos in JPG umwandeln – Aufnahmedatum, Kamera- und GPS-Daten bleiben erhalten";
             header.TitleFont = new Font(Font.FontFamily, Font.SizeInPoints + 6f, FontStyle.Bold);
             header.SubtitleFont = Font;
             Icon big = LoadAppIcon(S(44));
             if (big != null) header.Logo = big.ToBitmap();
-            header.AccessibleName = AppInfo.Name + " – HEIC-Fotos in JPG umwandeln";
             header.AllowDrop = true;
 
             BuildListCard();
@@ -236,19 +237,14 @@ namespace HubeSoft.Heic2Jpg
             list.AllowDrop = true;
             list.OwnerDraw = true;
             list.SmallImageList = new ImageList { ImageSize = new Size(1, S(34)) };   // bestimmt die Zeilenhöhe
-            list.Columns.Add("Datei", S(240));
-            list.Columns.Add("Ordner", S(380));
-            list.Columns.Add("Status", S(240));
-            list.AccessibleName = "Fotoliste";
-            list.AccessibleDescription = "Zur Umwandlung vorgemerkte HEIC-Fotos mit Status. Entf entfernt markierte Einträge.";
+            list.Columns.Add("", S(240));
+            list.Columns.Add("", S(380));
+            list.Columns.Add("", S(240));
 
             dropZone.Dock = DockStyle.Fill;
             dropZone.AllowDrop = true;
             dropZone.Radius = S(8);
-            dropZone.MainText = "HEIC-Fotos oder ganze Ordner hierher ziehen";
-            dropZone.SubText = "oder hier klicken, um Fotos auszuwählen";
             dropZone.MainFont = new Font(Font.FontFamily, Font.SizeInPoints + 3f);
-            dropZone.AccessibleName = "Fotos hinzufügen – oder Fotos und Ordner hierher ziehen";
 
             host.Controls.Add(list);
             host.Controls.Add(dropZone);
@@ -278,8 +274,6 @@ namespace HubeSoft.Heic2Jpg
             // Zeile 1: Speicherort
             var target = NewRow(4, 2);
             PrepareButton(btnTarget, false);
-            btnTarget.AccessibleName = "Ausgabeordner auswählen";
-            txtTarget.AccessibleName = "Ausgabeordner";
             txtTarget.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtTarget.Margin = new Padding(S(4), 0, S(8), 0);
             rbOriginal.Anchor = rbOther.Anchor = AnchorStyles.Left;
@@ -300,9 +294,6 @@ namespace HubeSoft.Heic2Jpg
             cboQuality.SelectedIndex = DefaultQualityIndex;
             cboQuality.Anchor = AnchorStyles.Left;
             cboQuality.Margin = Padding.Empty;
-            cboQuality.AccessibleName = "JPG-Qualität";
-            cboQuality.AccessibleDescription = QualityLevels[DefaultQualityIndex].Hint;
-            lblQualityHint.Text = QualityLevels[DefaultQualityIndex].Hint;
             lblQualityHint.Anchor = AnchorStyles.Left;
             lblQualityHint.Margin = new Padding(S(12), 0, 0, 0);
             quality.Controls.Add(cboQuality, 0, 0);
@@ -334,7 +325,6 @@ namespace HubeSoft.Heic2Jpg
             progress.Height = S(8);
             progress.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top;
             progress.Margin = new Padding(S(2), 0, S(24), 0);
-            progress.AccessibleName = "Fortschritt der Umwandlung";
 
             PrepareButton(btnStart, true);
             btnStart.Anchor = AnchorStyles.Right;
@@ -360,7 +350,7 @@ namespace HubeSoft.Heic2Jpg
         private void PrepareButton(Button b, bool primary)
         {
             b.AutoSize = true;
-            b.AutoSizeMode = AutoSizeMode.GrowOnly;
+            b.AutoSizeMode = AutoSizeMode.GrowAndShrink;   // nach einem Sprachwechsel auch wieder schmaler
             b.MinimumSize = primary ? new Size(S(210), S(44)) : new Size(0, S(34));
             b.Padding = new Padding(S(10), 0, S(10), 0);
             b.TextAlign = ContentAlignment.MiddleCenter;
@@ -380,8 +370,89 @@ namespace HubeSoft.Heic2Jpg
             catch { return null; }
         }
 
+        /// <summary>Alle Beschriftungen in der aktiven Sprache setzen (beim Start und nach einem Sprachwechsel).</summary>
+        private void ApplyTexts()
+        {
+            SuspendLayout();
+            Text = F("Fenstertitel", AppInfo.Name);   // Version steht im „Über“-Dialog
+            menu.AccessibleName = T("Menuezeile");
+            mnuTheme.Text = DesignTexte.T("Darstellung_Menu");
+            mnuSystem.Text = DesignTexte.T("Darstellung_System");
+            mnuLight.Text = DesignTexte.T("Darstellung_Hell");
+            mnuDark.Text = DesignTexte.T("Darstellung_Dunkel");
+            mnuLanguage.TexteSetzen();
+            mnuAbout.Text = T("Menu_Ueber");
+
+            header.Subtitle = T("Untertitel");
+            header.AccessibleName = F("Fenstertitel", AppInfo.Name);
+            header.Invalidate();
+
+            lblListTitle.Text = T("Karte_Fotos");
+            btnAdd.Text = T("Knopf_Hinzufuegen");
+            btnRemove.Text = T("Knopf_Entfernen");
+            btnClear.Text = T("Knopf_Leeren");
+            list.Columns[0].Text = T("Spalte_Datei");
+            list.Columns[1].Text = T("Spalte_Ordner");
+            list.Columns[2].Text = T("Spalte_Status");
+            list.AccessibleName = T("Liste_Name");
+            list.AccessibleDescription = T("Liste_Info");
+            foreach (ListViewItem item in list.Items) ShowStatus(item);
+            dropZone.MainText = T("Ablage_Haupt");
+            dropZone.SubText = T("Ablage_Unter");
+            dropZone.AccessibleName = T("Ablage_Name");
+            dropZone.Invalidate();
+
+            lblTarget.Text = T("Feld_Speicherort");
+            rbOriginal.Text = T("Wahl_Original");
+            rbOther.Text = T("Wahl_Anderer");
+            btnTarget.Text = T("Knopf_Durchsuchen");
+            btnTarget.AccessibleName = T("Name_Durchsuchen");
+            txtTarget.AccessibleName = T("Name_Ausgabeordner");
+            lblQuality.Text = T("Feld_Qualitaet");
+            cboQuality.AccessibleName = T("Name_Qualitaet");
+            RefreshQualityTexts();
+            lblOptions.Text = T("Feld_Optionen");
+            chkOverwrite.Text = T("Option_Ueberschreiben");
+
+            progress.AccessibleName = T("Name_Fortschritt");
+            btnStart.Text = Running ? T("Knopf_Abbrechen") : T("Knopf_Starten");
+            UpdateCount();
+            lblStatus.Text = statusText();
+            ResumeLayout(true);
+        }
+
+        /// <summary>Die ComboBox übernimmt neue Texte nur, wenn die Einträge neu gesetzt werden.</summary>
+        private void RefreshQualityTexts()
+        {
+            int index = Math.Max(0, cboQuality.SelectedIndex);
+            cboQuality.Items.Clear();
+            cboQuality.Items.AddRange(QualityLevels);
+            cboQuality.SelectedIndex = index;
+            ShowQualityHint();
+        }
+
+        private void ShowQualityHint()
+        {
+            string text = ((QualityLevel)cboQuality.SelectedItem).Hint;
+            lblQualityHint.Text = text;
+            cboQuality.AccessibleDescription = text;   // Screenreader lesen den Hinweis mit vor
+        }
+
+        private void SetStatusText(Func<string> text)
+        {
+            statusText = text;
+            lblStatus.Text = text();
+        }
+
         private void WireEvents()
         {
+            mnuLanguage.Geaendert += (s, e) =>
+            {
+                Settings.SaveLanguage(Sprache.Wahl);
+                ApplyTexts();
+                ApplyTheme();   // Tooltips der Menüeinträge, neu gezeichnete Elemente
+            };
+
             foreach (Control c in new Control[] { this, list, dropZone, header })
             {
                 c.DragEnter += OnDragEnter;
@@ -430,7 +501,7 @@ namespace HubeSoft.Heic2Jpg
 
             btnTarget.Click += (s, e) =>
             {
-                using (var dlg = new FolderBrowserDialog { Description = "Ausgabeordner für die JPGs wählen" })
+                using (var dlg = new FolderBrowserDialog { Description = T("Dialog_Ausgabeordner") })
                 {
                     if (Directory.Exists(txtTarget.Text)) dlg.SelectedPath = txtTarget.Text;
                     if (dlg.ShowDialog(this) == DialogResult.OK) txtTarget.Text = dlg.SelectedPath;
@@ -439,9 +510,7 @@ namespace HubeSoft.Heic2Jpg
 
             cboQuality.SelectedIndexChanged += (s, e) =>
             {
-                string text = ((QualityLevel)cboQuality.SelectedItem).Hint;
-                lblQualityHint.Text = text;
-                cboQuality.AccessibleDescription = text;   // Screenreader lesen den Hinweis mit vor
+                if (cboQuality.SelectedIndex >= 0) ShowQualityHint();
             };
 
             foreach (ToolStripMenuItem item in new[] { mnuSystem, mnuLight, mnuDark })
@@ -533,7 +602,7 @@ namespace HubeSoft.Heic2Jpg
             {
                 item.Checked = (ThemeMode)item.Tag == themeMode;
                 item.Enabled = !p.IsHighContrast;
-                item.ToolTipText = p.IsHighContrast ? "Das Windows-Kontrastdesign ist aktiv und hat Vorrang." : null;
+                item.ToolTipText = p.IsHighContrast ? DesignTexte.T("Darstellung_Kontrast") : null;
             }
 
             header.Palette = p;
@@ -701,8 +770,8 @@ namespace HubeSoft.Heic2Jpg
             if (Running) return;
             using (var dlg = new OpenFileDialog
             {
-                Title = "HEIC-Fotos auswählen",
-                Filter = "HEIC/HEIF-Fotos (*.heic;*.heif)|*.heic;*.heif|Alle Dateien (*.*)|*.*",
+                Title = T("Dialog_Fotos"),
+                Filter = $"{T("Filter_Heic")} (*.heic;*.heif)|*.heic;*.heif|{T("Filter_Alle")} (*.*)|*.*",
                 Multiselect = true,
             })
             {
@@ -743,7 +812,8 @@ namespace HubeSoft.Heic2Jpg
                     if (!known.Add(f)) continue;   // keine Doppelten
                     var item = new ListViewItem(Path.GetFileName(f)) { Tag = new Entry(f) };
                     item.SubItems.Add(Path.GetDirectoryName(f));
-                    item.SubItems.Add("bereit");
+                    item.SubItems.Add("");
+                    ShowStatus(item);
                     list.Items.Add(item);
                 }
                 list.EndUpdate();
@@ -753,9 +823,9 @@ namespace HubeSoft.Heic2Jpg
                 UseWaitCursor = false;
                 UpdateUi();
                 int added = list.Items.Count - before;
-                lblStatus.Text = added > 0
-                    ? $"{added} Foto(s) hinzugefügt."
-                    : "Keine neuen HEIC-Fotos gefunden.";
+                SetStatusText(() => added == 1 ? T("Ein_Foto_Hinzu")
+                    : added > 0 ? F("Fotos_Hinzu", added)
+                    : T("Keine_Fotos"));
             }
         }
 
@@ -796,12 +866,26 @@ namespace HubeSoft.Heic2Jpg
             UpdateUi();
         }
 
-        private void SetStatus(ListViewItem item, string text, StatusKind kind)
+        private void SetResult(ListViewItem item, Func<string> text, StatusKind kind)
         {
-            ((Entry)item.Tag).Kind = kind;
+            var entry = (Entry)item.Tag;
+            entry.Kind = kind;
+            entry.Status = text;
+            ShowStatus(item);
+            list.Invalidate(item.Bounds);
+        }
+
+        private static void ShowStatus(ListViewItem item)
+        {
+            string text = ((Entry)item.Tag).Status();
             item.SubItems[2].Text = text;
             item.ToolTipText = text;   // vollständiger Text, falls die Spalte zu schmal ist
-            list.Invalidate(item.Bounds);
+        }
+
+        private void UpdateCount()
+        {
+            int n = list.Items.Count;
+            lblCount.Text = n == 0 ? "" : n == 1 ? T("Ein_Foto") : F("Anzahl_Fotos", n);
         }
 
         private void UpdateUi()
@@ -810,11 +894,11 @@ namespace HubeSoft.Heic2Jpg
             bool empty = n == 0;
             dropZone.Visible = empty;
             list.Visible = !empty;
-            lblCount.Text = empty ? "" : (n == 1 ? "1 Foto" : $"{n} Fotos");
+            UpdateCount();
             btnRemove.Enabled = !empty && !Running;
             btnClear.Enabled = !empty && !Running;
             btnStart.Enabled = Running || !empty;
-            if (empty && !Running) lblStatus.Text = "Bereit – bitte Fotos hinzufügen.";
+            if (empty && !Running) SetStatusText(() => T("Status_Bereit"));
             if (!empty) FitLastColumn();
         }
 
@@ -826,7 +910,8 @@ namespace HubeSoft.Heic2Jpg
             btnClear.Enabled = on && list.Items.Count > 0;
             txtTarget.Enabled = on && rbOther.Checked;
             btnTarget.Enabled = on && rbOther.Checked;
-            btnStart.Text = on ? StartText : CancelText;
+            mnuLanguage.Enabled = on;
+            btnStart.Text = on ? T("Knopf_Starten") : T("Knopf_Abbrechen");
             btnStart.Enabled = true;
         }
 
@@ -847,7 +932,7 @@ namespace HubeSoft.Heic2Jpg
                 targetDir = txtTarget.Text.Trim();
                 if (targetDir.Length == 0 || !Directory.Exists(targetDir))
                 {
-                    MessageBox.Show(this, "Bitte einen vorhandenen Ausgabeordner wählen.", AppInfo.Name,
+                    MessageBox.Show(this, T("Meldung_Zielordner"), AppInfo.Name,
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
@@ -856,7 +941,7 @@ namespace HubeSoft.Heic2Jpg
             var open = list.Items.Cast<ListViewItem>().Where(i => !((Entry)i.Tag).Done).ToList();
             if (open.Count == 0)
             {
-                lblStatus.Text = "Alle Fotos in der Liste sind bereits umgewandelt.";
+                SetStatusText(() => T("Status_AllesFertig"));
                 return;
             }
 
@@ -880,40 +965,43 @@ namespace HubeSoft.Heic2Jpg
 
                     if (!File.Exists(entry.Path))
                     {
-                        SetStatus(item, "Fehler: Datei nicht mehr vorhanden", StatusKind.Error);
+                        SetResult(item, () => T("Fehler_Fehlt"), StatusKind.Error);
                         failed++;
                     }
                     else if (File.Exists(target) && !overwrite)
                     {
-                        SetStatus(item, "übersprungen – JPG existiert bereits", StatusKind.Skipped);
+                        SetResult(item, () => T("Ergebnis_Uebersprungen"), StatusKind.Skipped);
                         skipped++;
                     }
                     else
                     {
-                        SetStatus(item, "wird umgewandelt …", StatusKind.Busy);
+                        SetResult(item, () => T("Ergebnis_Laeuft"), StatusKind.Busy);
                         item.EnsureVisible();
-                        lblStatus.Text = $"Wandle um: {i} von {open.Count} – {item.Text}";
+                        int current = i;
+                        string name = item.Text;
+                        SetStatusText(() => F("Status_Laeuft", current, open.Count, name));
                         try
                         {
                             string error = await converter.ConvertAsync(entry.Path, target, quality, cts.Token);
                             if (error == null)
                             {
-                                SetStatus(item, "umgewandelt", StatusKind.Ok);
+                                SetResult(item, () => T("Ergebnis_Fertig"), StatusKind.Ok);
                                 ok++;
                             }
                             else
                             {
-                                SetStatus(item, "Fehler: " + error, StatusKind.Error);
+                                SetResult(item, () => F("Fehler", error), StatusKind.Error);
                                 failed++;
                             }
                         }
                         catch (OperationCanceledException)
                         {
-                            SetStatus(item, "abgebrochen", StatusKind.Canceled);
+                            SetResult(item, () => T("Ergebnis_Abgebrochen"), StatusKind.Canceled);
                         }
                         catch (Exception ex)
                         {
-                            SetStatus(item, "Fehler: " + ex.Message, StatusKind.Error);
+                            string message = ex.Message;
+                            SetResult(item, () => F("Fehler", message), StatusKind.Error);
                             failed++;
                         }
                     }
@@ -927,7 +1015,7 @@ namespace HubeSoft.Heic2Jpg
                 cts = null;
                 SetEditable(true);
                 UpdateUi();
-                lblStatus.Text = $"{(canceled ? "Abgebrochen" : "Fertig")}: {ok} umgewandelt, {skipped} übersprungen, {failed} Fehler.";
+                SetStatusText(() => F(canceled ? "Status_Abgebrochen" : "Status_Fertig", ok, skipped, failed));
                 if (closeWhenDone) Close();
             }
         }
@@ -936,15 +1024,9 @@ namespace HubeSoft.Heic2Jpg
 
         private void ShowAbout()
         {
-            string text =
-                $"{AppInfo.Name}  Version {AppInfo.Version}\n" +
-                "Wandelt HEIC/HEIF-Fotos inkl. EXIF-Daten in JPG um.\n\n" +
-                $"{AppInfo.Copyright}\n" +
-                "Lizenztext: siehe LICENSE.txt.\n\n" +
-                $"Enthält ImageMagick {AppInfo.ImageMagickVersion(converter.MagickPath)}\n" +
-                "© ImageMagick Studio LLC – ImageMagick-Lizenz\n" +
-                "(siehe ImageMagick\\LICENSE.txt und NOTICE.txt).";
-            MessageBox.Show(this, text, "Über " + AppInfo.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string text = F("Ueber_Text", AppInfo.Name, AppInfo.Version, AppInfo.Description, AppInfo.Copyright,
+                AppInfo.ImageMagickVersion(converter.MagickPath));
+            MessageBox.Show(this, text, F("Ueber_Titel", AppInfo.Name), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

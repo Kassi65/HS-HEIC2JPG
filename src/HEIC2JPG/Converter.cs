@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -73,7 +73,7 @@ namespace HubeSoft.Heic2Jpg
             {
                 TryDelete(tmp);
                 string msg = Regex.Replace(stderr ?? "", @"\s+", " ").Trim();
-                return msg.Length > 0 ? msg : "ImageMagick-Exitcode " + exitCode;
+                return msg.Length > 0 ? msg : Texte.F("Fehler_Exitcode", exitCode);
             }
 
             if (File.Exists(target)) File.Delete(target);

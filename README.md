@@ -1,73 +1,76 @@
+**English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
+
 # HS-HEIC2JPG
 
-HEIC/HEIF-Fotos (z. B. vom iPhone) unter Windows in JPG umwandeln – per Drag & Drop, lokal und **mit allen EXIF-Daten** (Aufnahmedatum, Kamera, Objektiv, GPS). Ein portables ImageMagick ist enthalten; es muss nichts weiter installiert werden.
+Convert HEIC/HEIF photos (e.g. from an iPhone) to JPG on Windows – by drag & drop, locally and **with all EXIF data** (capture date, camera, lens, GPS). A portable ImageMagick is included; nothing else needs to be installed.
 
 <p>
-  <img src="docs/screenshot-hell.png" alt="HS-HEIC2JPG in heller Darstellung" width="49%">
-  <img src="docs/screenshot-dunkel.png" alt="HS-HEIC2JPG in dunkler Darstellung" width="49%">
+  <img src="docs/screenshot-en-hell.png" alt="HS-HEIC2JPG in light appearance" width="49%">
+  <img src="docs/screenshot-en-dunkel.png" alt="HS-HEIC2JPG in dark appearance" width="49%">
 </p>
 
-## Funktionen
+## Features
 
-- Fotos oder ganze Ordner (samt Unterordnern) ins Fenster ziehen und umwandeln
-- EXIF-, XMP- und Farbprofildaten bleiben erhalten; Hochkant-Fotos werden richtig gedreht
-- JPG erhält Erstell- und Änderungsdatum des Originals
-- Ausgabe in den Ordner des Originals (Standard) oder einen frei wählbaren Ordner
-- JPG-Qualität in vier verständlichen Stufen (Niedrig bis Sehr hoch)
-- Vorhandene JPGs werden übersprungen; Abbruch jederzeit ohne halbe Dateien
-- Helle und dunkle Darstellung (folgt standardmäßig Windows), Windows-Kontrastdesigns
-- Barrierefrei: Mindestkontrast nach WCAG 2.1 AA, Schrift folgt der Windows-Textgröße, vollständig per Tastatur bedienbar
-- Kommandozeilen-Skript `HEIC2JPG_loc.ps1` für die Umwandlung ganzer Ordner ohne Oberfläche
+- Drag photos or whole folders (including subfolders) into the window and convert them
+- EXIF, XMP and colour profile data are kept; portrait photos are rotated correctly
+- The JPG keeps the creation and modification date of the original
+- Output next to the original (default) or into any folder
+- JPG quality in four plain levels (Low to Very high)
+- Existing JPGs are skipped; cancel at any time without leaving half-written files
+- User interface and installer in German, English, Spanish and French – follows the Windows language, switchable at any time
+- Light and dark appearance (follows Windows by default), Windows contrast themes
+- Accessible: WCAG 2.1 AA minimum contrast, font follows the Windows text size, fully keyboard operable
+- Command-line script `HEIC2JPG_loc.ps1` for converting whole folders without a user interface
 
-## Download und Installation
+## Download and installation
 
-Voraussetzung: Windows 10 oder 11 (64 Bit). Die benötigte .NET-Framework-Version 4.8 ist in Windows enthalten.
+Requirement: Windows 10 or 11 (64-bit). The required .NET Framework 4.8 is part of Windows.
 
-Unter [**Releases**](https://github.com/Kassi65/HS-HEIC2JPG/releases/latest) gibt es:
+Available under [**Releases**](https://github.com/Kassi65/HS-HEIC2JPG/releases/latest):
 
-| Datei | Beschreibung |
+| File | Description |
 |---|---|
-| `HS-HEIC2JPG_Setup.exe` | Installationsprogramm (empfohlen). Installiert ohne Administratorrechte für den aktuellen Benutzer, wahlweise (mit Adminrechten) für alle Benutzer; Startmenü-Eintrag, Deinstallation über *Einstellungen › Apps*. |
-| `HS-HEIC2JPG.zip` | Portable Version: entpacken und `HS-HEIC2JPG.exe` starten. Der Ordner `ImageMagick` muss daneben liegen bleiben. |
+| `HS-HEIC2JPG_Setup.exe` | Installer (recommended). Installs without administrator rights for the current user, optionally (with admin rights) for all users; Start menu entry, uninstall via *Settings › Apps*. |
+| `HS-HEIC2JPG.zip` | Portable version: extract and run `HS-HEIC2JPG.exe`. The folder `ImageMagick` must stay next to it. |
 
-> **Hinweis zu SmartScreen:** Programm und Setup sind nicht digital signiert. Windows meldet beim ersten Start daher eventuell „Der Computer wurde durch Windows geschützt“. Starten über *Weitere Informationen › Trotzdem ausführen*.
+> **SmartScreen note:** Program and setup are not digitally signed. Windows may report “Windows protected your PC” on first start. Choose *More info › Run anyway*.
 
-## Bedienung
+## Usage
 
-1. HEIC-Fotos oder Ordner ins Fenster ziehen (oder auf die Ablagefläche klicken).
-2. Speicherort wählen – Standard ist der Ordner des Originals.
-3. Optional JPG-Qualität und „vorhandene JPGs überschreiben“ einstellen.
-4. **In JPG umwandeln** klicken.
+1. Drag HEIC photos or folders into the window (or click the drop area).
+2. Choose where to save – by default the folder of the original.
+3. Optionally set the JPG quality and “overwrite existing JPGs”.
+4. Click **Convert to JPG**.
 
-| Stufe | Dateigröße* | Einsatz |
+| Level | File size* | Use |
 |---|---|---|
-| Niedrig | ca. 1/3 | kleinste Dateien, Verluste bei genauem Hinsehen |
-| Mittel | ca. 1/2 | E-Mail und Web |
-| Hoch | ca. 2/3 | kaum sichtbarer Unterschied |
-| Sehr hoch | 100 % | kein sichtbarer Unterschied zum Original (Standard) |
+| Low | about 1/3 | smallest files, losses visible on close inspection |
+| Medium | about 1/2 | e-mail and web |
+| High | about 2/3 | barely visible difference |
+| Very high | 100 % | no visible difference from the original (default) |
 
-\* bezogen auf „Sehr hoch“, gemessen an einem 12-MP-iPhone-Foto
+\* relative to “Very high”, measured on a 12 MP iPhone photo
 
-Kommandozeile (ein Ordner, mit Log-Datei):
+Command line (one folder, with log file):
 
 ```powershell
-.\HEIC2JPG_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv -Qualitaet 92
+.\HEIC2JPG_loc.ps1 -Source 'D:\Photos\iPhone' -Recurse -Quality 92
 ```
 
-Weitere Hinweise stehen in der [ReadMe.txt](ReadMe.txt), die auch dem Programm beiliegt.
+Further notes are in [ReadMe.txt](ReadMe.txt), which also ships with the program.
 
-## Selbst bauen
+## Build it yourself
 
-Benötigt: ein aktuelles [.NET SDK](https://dotnet.microsoft.com/download) (getestet mit .NET 10) und für das Setup [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup --scope user`).
+Required: a current [.NET SDK](https://dotnet.microsoft.com/download) (tested with .NET 10) and, for the setup, [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup --scope user`).
 
 ```powershell
 .\build.ps1
 ```
 
-Das Skript lädt beim ersten Lauf das portable ImageMagick von GitHub (Prüfung per SHA256), baut die App und erzeugt in `dist\` den Programmordner, das ZIP und das Setup. Name und Version werden nur in `src\HEIC2JPG\HEIC2JPG.csproj` gepflegt.
+On first run the script downloads the portable ImageMagick from GitHub (verified by SHA256), builds the app and creates the program folder, ZIP and setup in `dist\`. Name and version are maintained only in `src\HEIC2JPG\HEIC2JPG.csproj`. Source code identifiers and comments are in German.
 
-## Lizenz
+## License
 
-HS-HEIC2JPG steht unter der [MIT-Lizenz](LICENSE.txt) – © 2026 HubeSoft.
+HS-HEIC2JPG is licensed under the [MIT License](LICENSE.txt) – © 2026 HubeSoft.
 
-Die Pakete enthalten unverändert das portable [ImageMagick](https://imagemagick.org) 7.1.2-36 ([ImageMagick-Lizenz](https://imagemagick.org/license/)). `magick.exe` enthält fest eingebundene Bibliotheken unter eigenen Lizenzen, u. a. libheif und libde265 (LGPL) sowie cairo (MPL); vollständige Liste, Lizenztexte und Quellen in `ImageMagick\NOTICE.txt` im Paket. HS-HEIC2JPG ruft `magick.exe` nur als eigenständiges Programm auf.
+The packages contain the portable [ImageMagick](https://imagemagick.org) 7.1.2-36 unmodified ([ImageMagick licence](https://imagemagick.org/license/)). `magick.exe` contains statically linked libraries under their own licences, among others libheif and libde265 (LGPL) and cairo (MPL); the complete list, licence texts and sources are in `ImageMagick\NOTICE.txt` in the package. HS-HEIC2JPG only calls `magick.exe` as a separate program.
