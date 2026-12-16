@@ -74,3 +74,5 @@ En la primera ejecución, el script descarga el ImageMagick portátil desde GitH
 HS-HEIC2JPG se publica bajo la [licencia MIT](LICENSE.txt) – © 2026 HubeSoft.
 
 Los paquetes incluyen sin modificaciones el [ImageMagick](https://imagemagick.org) 7.1.2-36 portátil ([licencia de ImageMagick](https://imagemagick.org/license/)). `magick.exe` contiene bibliotecas enlazadas estáticamente con sus propias licencias, entre ellas libheif y libde265 (LGPL) y cairo (MPL); la lista completa, los textos de las licencias y las fuentes están en `ImageMagick\NOTICE.txt` dentro del paquete. HS-HEIC2JPG solo ejecuta `magick.exe` como programa independiente.
+
+Página del programa: [hubesoft.de/projekte/hs-heic2jpg](https://hubesoft.de/projekte/hs-heic2jpg/)
