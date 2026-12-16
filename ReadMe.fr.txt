@@ -1,4 +1,4 @@
-﻿HS-HEIC2JPG 1.3.0
+﻿HS-HEIC2JPG 1.3.1
 =================
 HubeSoft – Licence MIT
 
@@ -98,6 +98,8 @@ séparé ; la licence MIT de HS-HEIC2JPG ne s'applique pas à ImageMagick.
 
 Versions
 --------
+1.3.1  Script en ligne de commande : noms de paramètres en anglais (les noms
+       allemands restent valables) ; plus d'erreur avec d'autres langues.
 1.3.0  Interface, installation et documentation en allemand, anglais,
        espagnol et français.
 1.2.1  Correction d'un plantage lors du retrait de photos sélectionnées.

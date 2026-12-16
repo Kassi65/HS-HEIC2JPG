@@ -3,31 +3,32 @@
   Wandelt HEIC/HEIF-Fotos lokal in JPG um (Kommandozeilen-Variante von HS-HEIC2JPG).
   Nutzt das mitgelieferte ImageMagick im Unterordner .\ImageMagick neben diesem Skript;
   nur wenn es dort fehlt, wird ein installiertes ImageMagick 7 aus dem PATH verwendet.
-  Beispiel: .\HEIC2JPG_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv
+  Beispiel: .\HEIC2JPG_loc.ps1 -Source 'D:\Fotos\iPhone' -Recurse
 
   Parameter:
-    -Quelle     Ordner mit den Fotos (JPGs entstehen daneben)
-    -Qualitaet  JPG-Qualität 1-100 (Standard 92; Programmstufen: 60 / 75 / 85 / 92)
-    -Rekursiv   Unterordner einbeziehen
-    -Sprache    Meldungen in de, en, es oder fr (Standard: wie Windows, sonst Englisch)
-  Englische Namen der Parameter: -Source, -Quality, -Recurse, -Language
+    -Source     Ordner mit den Fotos (JPGs entstehen daneben)
+    -Quality    JPG-Qualität 1-100 (Standard 92; Programmstufen: 60 / 75 / 85 / 92)
+    -Recurse    Unterordner einbeziehen
+    -Language   Meldungen in de, en, es oder fr (Standard: wie Windows, sonst Englisch)
+  Die früheren deutschen Namen (-Quelle, -Qualitaet, -Rekursiv, -Sprache) funktionieren weiterhin.
 #>
 param(
     [Parameter(Mandatory)][ValidateScript({ Test-Path -LiteralPath $_ -PathType Container })]
-    [Alias('Source')][string]$Quelle,
-    [ValidateRange(1,100)][Alias('Quality')][int]$Qualitaet = 92,
-    [Alias('Recurse')][switch]$Rekursiv,
-    [ValidateSet('de', 'en', 'es', 'fr')][Alias('Language')][string]$Sprache
+    [Alias('Quelle')][string]$Source,
+    [ValidateRange(1,100)][Alias('Qualitaet')][int]$Quality = 92,
+    [Alias('Rekursiv')][switch]$Recurse,
+    [ValidateSet('de', 'en', 'es', 'fr')][Alias('Sprache')][string]$Language
 )
 
-if (-not $Sprache) { $Sprache = (Get-UICulture).TwoLetterISOLanguageName }
-if ($Sprache -notin 'de', 'en', 'es', 'fr') { $Sprache = 'en' }
+# Eigene Variable: $Language ist auf vier Werte geprüft und nähme z. B. "it" nicht an
+$lang = if ($Language) { $Language } else { (Get-UICulture).TwoLetterISOLanguageName }
+if ($lang -notin 'de', 'en', 'es', 'fr') { $lang = 'en' }
 $texte = @{
     de = @{ Fehler = 'FEHLER'; Fertig = 'Fertig: {0} umgewandelt, {1} übersprungen, {2} Fehler. Log: {3}' }
     en = @{ Fehler = 'ERROR';  Fertig = 'Finished: {0} converted, {1} skipped, {2} errors. Log: {3}' }
     es = @{ Fehler = 'ERROR';  Fertig = 'Terminado: {0} convertidas, {1} omitidas, {2} errores. Registro: {3}' }
     fr = @{ Fehler = 'ERREUR'; Fertig = 'Terminé : {0} converties, {1} ignorées, {2} erreurs. Journal : {3}' }
-}[$Sprache]
+}[$lang]
 
 $magick = Join-Path $PSScriptRoot 'ImageMagick\magick.exe'
 if (Test-Path -LiteralPath $magick) {
@@ -36,9 +37,9 @@ if (Test-Path -LiteralPath $magick) {
 else {
     $magick = (Get-Command magick -ErrorAction Stop).Source   # Abbruch, falls gar kein ImageMagick vorhanden
 }
-$log = Join-Path $Quelle ('heic2jpg_{0:yyyyMMdd_HHmmss}.log' -f (Get-Date))
+$log = Join-Path $Source ('heic2jpg_{0:yyyyMMdd_HHmmss}.log' -f (Get-Date))
 
-$dateien = Get-ChildItem -LiteralPath $Quelle -File -Recurse:$Rekursiv |
+$dateien = Get-ChildItem -LiteralPath $Source -File -Recurse:$Recurse |
            Where-Object { $_.Extension -in '.heic', '.heif' }
 
 $ok = 0; $skip = 0; $err = 0
@@ -56,7 +57,7 @@ foreach ($f in $dateien) {
         # -auto-orient Pixel richtig drehen, EXIF-Orientation wird auf 1 gesetzt
         # EXIF/XMP/ICC übernimmt ImageMagick automatisch.
         # Erst .part schreiben, damit Abbrüche keine halben JPGs hinterlassen.
-        $out = & $magick "$($f.FullName)[0]" -auto-orient -quality $Qualitaet "jpg:$tmp" 2>&1
+        $out = & $magick "$($f.FullName)[0]" -auto-orient -quality $Quality "jpg:$tmp" 2>&1
         if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $tmp)) { throw ($out -join ' ') }
         Move-Item -LiteralPath $tmp -Destination $ziel
         $neu = Get-Item -LiteralPath $ziel

@@ -1,4 +1,4 @@
-﻿HS-HEIC2JPG 1.3.0
+﻿HS-HEIC2JPG 1.3.1
 =================
 HubeSoft – MIT License
 
@@ -92,6 +92,8 @@ HS-HEIC2JPG does not apply to ImageMagick.
 
 Version history
 ---------------
+1.3.1  Command-line script: the parameter names are now English (the German
+       names still work); no more error message on other Windows languages.
 1.3.0  User interface, installer and documentation in German, English,
        Spanish and French.
 1.2.1  Fixed a crash when removing selected photos from the list.

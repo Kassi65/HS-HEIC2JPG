@@ -1,4 +1,4 @@
-﻿HS-HEIC2JPG 1.3.0
+﻿HS-HEIC2JPG 1.3.1
 =================
 HubeSoft – MIT-Lizenz
 
@@ -70,10 +70,10 @@ Kommandozeile
 -------------
 Für Fortgeschrittene liegt HEIC2JPG_loc.ps1 bei. Es wandelt einen ganzen
 Ordner ohne Oberfläche um und schreibt dort eine Log-Datei:
-  .\HEIC2JPG_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv -Qualitaet 92
-Meldungen folgen der Windows-Sprache, mit -Sprache de|en|es|fr lässt sie
-sich wählen. Die Parameter gibt es auch mit englischen Namen (-Source,
--Quality, -Recurse, -Language).
+  .\HEIC2JPG_loc.ps1 -Source 'D:\Fotos\iPhone' -Recurse -Quality 92
+Meldungen folgen der Windows-Sprache, mit -Language de|en|es|fr lässt sie
+sich wählen. Die früheren deutschen Parameternamen (-Quelle, -Qualitaet,
+-Rekursiv, -Sprache) funktionieren weiterhin.
 Es nutzt dasselbe mitgelieferte ImageMagick und muss daher ebenfalls neben
 dem Ordner "ImageMagick" liegen.
 
@@ -98,6 +98,8 @@ auf; die MIT-Lizenz von HS-HEIC2JPG gilt nicht für ImageMagick.
 
 Versionen
 ---------
+1.3.1  Befehlszeilen-Skript: Parameternamen jetzt englisch (die deutschen gelten
+       weiter); keine Fehlermeldung mehr bei anderen Windows-Sprachen.
 1.3.0  Oberfläche, Installation und Anleitung in Deutsch, Englisch,
        Spanisch und Französisch.
 1.2.1  Absturz beim Entfernen markierter Fotos aus der Liste behoben.
