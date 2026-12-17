@@ -69,6 +69,17 @@ Benötigt: ein aktuelles [.NET SDK](https://dotnet.microsoft.com/download) (gete
 
 Das Skript lädt beim ersten Lauf das portable ImageMagick von GitHub (Prüfung per SHA256), baut die App und erzeugt in `dist\` den Programmordner, das ZIP und das Setup. Name und Version werden nur in `src\HEIC2JPG\HEIC2JPG.csproj` gepflegt.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [Kassi65](https://github.com/Kassi65)
+- Approvers: [Kassi65](https://github.com/Kassi65)
+
+Programmdateien und Setup werden von GitHub Actions aus diesem Repository gebaut ([release.yml](.github/workflows/release.yml)) und über SignPath signiert; jede Signierung wird von Hand freigegeben.
+
+Datenschutz: Das Programm überträgt keine Daten an andere Systeme im Netzwerk, außer der Benutzer oder die Person, die es installiert oder bedient, verlangt das ausdrücklich. (Original: „This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.“)
+
 ## Lizenz
 
 HS-HEIC2JPG steht unter der [MIT-Lizenz](LICENSE.txt) – © 2026 HubeSoft.
