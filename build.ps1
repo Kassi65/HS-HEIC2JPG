@@ -10,9 +10,7 @@
   Voraussetzung zum Bauen: .NET SDK (zum Ausführen der exe nicht nötig), Internet beim ersten Lauf.
   Der Ordner ImageMagick\ ist nicht im Repository: fehlt er oder hat er eine andere Version,
   lädt das Skript das portable ImageMagick von GitHub und prüft die SHA256-Prüfsumme.
-  -OhneSetup überspringt das Installationsprogramm.
 #>
-param([switch]$OhneSetup)
 $ErrorActionPreference = 'Stop'
 $root    = $PSScriptRoot
 $projekt = Join-Path $root 'src\HEIC2JPG\HEIC2JPG.csproj'
@@ -81,8 +79,6 @@ Get-ChildItem -LiteralPath $paket -File |
 $zip = "$paket.zip"
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
 Compress-Archive -Path $paket -DestinationPath $zip
-
-if ($OhneSetup) { Write-Host "Fertig: $paket`n        $zip"; return }
 
 # Installationsprogramm mit Inno Setup 6 (https://jrsoftware.org/isinfo.php)
 $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
